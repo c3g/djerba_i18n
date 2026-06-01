@@ -126,3 +126,30 @@ STRINGS: dict[str, str] = {
     'landscape.col_score':             'Score et niveau de confiance',
 
 }
+
+# Clinical metric text values produced by extract() — keyed by exact English string.
+# Used by get_metric_text() to translate results after extract().
+METRIC_TEXT: dict[str, str] = {
+    # TMB
+    'Tumour Mutational Burden High (TMB-H, &#8805 10 coding mutations / Mb)':
+        'Fardeau mutationnel tumoral élevé (TMB-H, &#8805 10 mutations codantes / Mb)',
+    'Tumour Mutational Burden Low (TMB-L, < 10 coding mutations / Mb)':
+        'Fardeau mutationnel tumoral faible (TMB-L, < 10 mutations codantes / Mb)',
+    # MSI
+    'Microsatellite Instability High (MSI-H)':
+        'Instabilité microsatellitaire élevée (MSI-H)',
+    'Microsatellite Stable (MSS)':
+        'Microsatellites stables (MSS)',
+    'Unknown Microsatellite Instability Status':
+        "Statut d'instabilité microsatellitaire inconnu",
+    # HRD
+    'Homologous Recombination Deficiency (HRD)':
+        'Déficience en recombinaison homologue (DRH)',
+    'Homologous Recombination Proficiency':
+        'Compétence en recombinaison homologue',
+    'Undetermined': 'Indéterminé',
+    'Unknown':      'Inconnu',
+    # ctDNA eligibility
+    'eligible':   'éligible',
+    'ineligible': 'non éligible',
+}
