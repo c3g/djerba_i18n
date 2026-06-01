@@ -1,0 +1,40 @@
+<%
+  import djerba.plugins.genomic_landscape.constants as constants
+  from djerba.plugins.genomic_landscape.render import html_builder as gl_html_builder
+  from djerba.util.html import html_builder
+  from djerba_i18n.strings import get_strings
+  t = get_strings()
+%>
+
+<!-- Paysage génomique -->
+${html_builder().section_cells_begin("<h2>" + t['landscape.title'] + "</h2>", "main")}
+
+      <p>
+            ${t['landscape.tmb_intro']} <strong>${results.get(constants.GENOMIC_LANDSCAPE_INFO).get(constants.TMB_PER_MB)}</strong> ${t['landscape.tmb_per_mb']} (${html_builder().k_comma_format(results.get(constants.GENOMIC_LANDSCAPE_INFO).get(constants.TMB_TOTAL))} ${t['landscape.tmb_mutations']}), ce qui correspond au ${results.get(constants.GENOMIC_LANDSCAPE_INFO).get(constants.PAN_CANCER_PERCENTILE)} ${t['landscape.tmb_percentile']} <strong>${results.get(constants.BIOMARKERS).get(constants.TMB).get(constants.METRIC_TEXT)}</strong>.
+            % if results.get(constants.GENOMIC_LANDSCAPE_INFO).get(constants.CANCER_SPECIFIC_PERCENTILE) != "NA" :
+                  ${t['landscape.tmb_cancer_percentile']} <strong>${results.get(constants.GENOMIC_LANDSCAPE_INFO).get(constants.CANCER_SPECIFIC_PERCENTILE)}</strong> ${t['landscape.tmb_cancer_cohort']} ${results.get(constants.GENOMIC_LANDSCAPE_INFO).get(constants.CANCER_SPECIFIC_COHORT)}${t['landscape.tmb_cancer_suffix']}
+            % endif
+
+            % if results.get(constants.CAN_REPORT_MSI):
+                  ${t['landscape.msi_intro']} <strong>${results.get(constants.BIOMARKERS).get(constants.MSI).get(constants.METRIC_TEXT)}</strong>.
+            % endif
+            % if results.get(constants.CAN_REPORT_HRD):
+                  ${t['landscape.hrd_intro']} <strong>${results.get(constants.BIOMARKERS).get(constants.HRD).get(constants.METRIC_TEXT)}</strong>.
+            % endif
+      </p>
+
+      <!-- tableau des biomarqueurs -->
+      <table class="variants" style="width:100%">
+            <thead>
+                  <th style="width:10%">${t['landscape.col_biomarker']}</th>
+                  <th style="width:10%">${t['landscape.col_call']}</th>
+                  <th style="width:80%">${t['landscape.col_score']}</th>
+            </thead>
+            <tbody>
+                  % for row in gl_html_builder().biomarker_table_rows(results.get(constants.BIOMARKERS), results.get(constants.CAN_REPORT_HRD), results.get(constants.CANT_REPORT_HRD_REASON), results.get(constants.CAN_REPORT_MSI)):
+                  ${row}
+                  % endfor
+            </tbody>
+      </table>
+
+${html_builder().section_cells_end()}
