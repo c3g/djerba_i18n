@@ -8,5 +8,6 @@ setup(
     package_data={
         "djerba_i18n.plugins.genomic_landscape_fr": ["*.html"],
         "djerba_i18n.plugins.case_overview_fr":     ["*.html"],
+        "djerba_i18n.plugins.wgts.snv_indel_fr":    ["*.html"],
     },
 )
