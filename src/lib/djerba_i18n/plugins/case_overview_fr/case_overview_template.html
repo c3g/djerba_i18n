@@ -1,0 +1,59 @@
+<%
+  import djerba.core.constants as core_constants
+  from djerba.plugins.case_overview.plugin import main as case_overview
+  from djerba.util.date import get_todays_date
+  from djerba_i18n.strings import get_strings
+  t = get_strings()
+%>
+
+<hr class="big-white-line" >
+<div class="twocellmain">
+  <div class="oneoftwocellmain"><h2>${t['case_overview.title']}</h2></div>
+  <div class="twooftwocellmain" ><hr class="big-line" >
+    <table class="info">
+      <tr>
+        <td colspan=1>${t['case_overview.assay']}</td>
+        <td colspan=3>${results.get(case_overview.ASSAY_DESCRIPTION)}</td>
+      </tr>
+    </table>
+    <table class="info">
+      <tr>
+        <td colspan=2>${t['case_overview.primary_cancer']}</td>
+        <td colspan=2>${results.get(case_overview.PRIMARY_CANCER)}</td>
+      </tr>
+      <tr>
+        <td colspan=2>${t['case_overview.biopsy_site']}</td>
+        <td colspan=2>${results.get(case_overview.SITE_OF_BIOPSY)}</td>
+      </tr>
+    </table>
+    <table  class="info">
+      <tr>
+	<td width="24%">${t['case_overview.study']}</td>
+	<td width="13%" >${results.get(case_overview.STUDY)}</td>
+	<td width="20%">${t['case_overview.patient_study_id']}</td>
+	<td width="36%">${results.get(core_constants.PATIENT_STUDY_ID)}</td>
+      </tr>
+      <tr>
+	<td width="24%">${t['case_overview.patient_lims_id']}</td>
+	<td width="13%">${results.get(core_constants.DONOR)}</td>
+	% if results.get(case_overview.ASSAY) == "TAR":
+		<td width="20%">${t['case_overview.plasma_sample_id']}</td>
+	% else:
+		<td width="20%">${t['case_overview.tumour_sample_id']}</td>
+	% endif
+	<td width="36%">${results.get(case_overview.TUMOUR_SAMPLE_ID)}</td>
+      </tr>
+      <tr>
+	<td width="24%">${t['case_overview.requisition_approved']}</td>
+	<td width="13%">${results.get(case_overview.REQUISITION_APPROVED)}</td>
+	<td width="20%">${t['case_overview.blood_sample_id']}</td>
+	<td width="36%">${results.get(case_overview.BLOOD_SAMPLE_ID)}</td>
+      </tr>
+      <tr>
+	<td width="24%">${t['case_overview.report_date']}</td>
+	<td width="13%">${get_todays_date()}</td>
+	<td width="20%">${t['case_overview.report_id']}</td>
+	<td width="36%">${results.get(core_constants.REPORT_ID)}</td>
+      </tr>
+    </table>
+</div></div>
