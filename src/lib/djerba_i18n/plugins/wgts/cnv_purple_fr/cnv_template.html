@@ -1,0 +1,41 @@
+
+<%
+import djerba.plugins.wgts.cnv_purple.constants as constants
+from djerba.plugins.wgts.cnv_purple.html import make_table_rows
+from djerba.util.html import html_builder
+from djerba_i18n.strings import get_strings
+t = get_strings()
+
+# Build FR column header (replaces make_table_header)
+_header_fr = html_builder.thead([t['col.gene'], 'Chromosome', 'Expr. (%)', t['col.alteration'], 'OncoKB'])
+%>
+
+${html_builder.section_cells_begin(t['cnv.title'], True)}
+
+      <p>${t['cnv.pga_intro']} <strong>${results.get(constants.PERCENT_GENOME_ALTERED)}</strong>${t['cnv.pga_suffix']}
+            <strong>${results.get(constants.TOTAL_VARIANTS)}</strong> ${t['cnv.genes_subject']}
+            ${t['cnv.oncogenic']} <strong>${results.get(constants.CLINICALLY_RELEVANT_VARIANTS)}</strong> ${t['cnv.oncogenic_end']}
+	    ${t['cnv.gains_note']}
+      </p>
+
+      <img id='CNV' style='width: 100%; object-fit: contain' src="${results.get(constants.CNV_PLOT)}"/>
+
+      % if results.get(constants.CLINICALLY_RELEVANT_VARIANTS) > 0:
+            <table class="variants" width="100%">
+            ${_header_fr}
+            <tbody>
+            % for row in make_table_rows(results.get(constants.BODY)):
+            ${row}
+            % endfor
+            </table>
+            </tbody>
+            </table>
+	        % if results.get(constants.HAS_EXPRESSION_DATA):
+                <table class="suppl" width="100%">
+                  <tr><td><b>Expr. (%)</b> : ${t['cnv.expr_legend']}</td></tr>
+		</table>
+	        % endif
+	    </table>
+      % endif
+
+${html_builder.section_cells_end()}
