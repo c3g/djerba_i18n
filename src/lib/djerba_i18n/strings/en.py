@@ -64,20 +64,6 @@ STRINGS: dict[str, str] = {
     'treatment.investig_title':     'Investigational therapies:',
     'treatment.prognostic_title':   'NCCN-listed biomarker:',
 
-    # supplement section titles
-    'supplement.assay_title':        'Assay description',
-    'supplement.disclaimer_title':   'Disclaimer',
-    'supplement.signoffs_title':     'Report<br>Sign-offs',
-    'supplement.target_group_title': 'Target Group Information',
-    'supplement.appendix':           'APPENDIX',
-    'supplement.actionability_title':'Actionability Definitions',
-    'supplement.definitions_title':  'Definitions',
-    'supplement.collated_by':        'Assay results were collated into the report document by',
-    'supplement.report_drafted_by':  'Report drafted by',
-    'supplement.report_drafted_on':  'on',
-    'supplement.report_signed_by':   'Report electronically signed out by',
-    'supplement.report_signed_on':   'on',
-
     # empty state
     'empty.variants':        'No annotated variants found.',
 
