@@ -93,7 +93,7 @@ STRINGS: dict[str, str] = {
     'case_overview.report_id':           'ID du rapport :',
 
     # snv / indels
-    'snv_indel.title':         'SNV et insertions/délétions',
+    'snv_indel.title':         'SNV et<br>insertions/délétions',
     'snv_indel.detected':      "mutation(s) somatique(s) ont été détectée(s) dans des régions exoniques ou d'épissage,",
     'snv_indel.coding':        'dont',
     'snv_indel.coding_end':    'ont touché une séquence codante,',
