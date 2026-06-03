@@ -12,5 +12,7 @@ setup(
         "djerba_i18n.plugins.wgts.cnv_purple_fr":                ["*.html"],
         "djerba_i18n.mergers.treatment_options_fr_merger":        ["*.html", "*.json"],
         "djerba_i18n.mergers.gene_information_fr_merger":         ["*.html", "*.json"],
+        "djerba_i18n.plugins.supplement.body_fr":                ["*.html"],
+        "djerba_i18n.plugins.supplement.body_fr.resources":      ["*.html", "*.txt"],
     },
 )
