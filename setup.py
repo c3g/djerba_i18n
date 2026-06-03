@@ -9,6 +9,8 @@ setup(
         "djerba_i18n.plugins.genomic_landscape_fr": ["*.html"],
         "djerba_i18n.plugins.case_overview_fr":     ["*.html"],
         "djerba_i18n.plugins.wgts.snv_indel_fr":    ["*.html"],
-        "djerba_i18n.plugins.wgts.cnv_purple_fr":   ["*.html"],
+        "djerba_i18n.plugins.wgts.cnv_purple_fr":                ["*.html"],
+        "djerba_i18n.mergers.treatment_options_fr_merger":        ["*.html", "*.json"],
+        "djerba_i18n.mergers.gene_information_fr_merger":         ["*.html", "*.json"],
     },
 )
