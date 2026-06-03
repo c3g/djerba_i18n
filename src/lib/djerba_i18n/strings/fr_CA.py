@@ -25,7 +25,7 @@ STRINGS: dict[str, str] = {
     'section.patient_info':  'Patient et médecin',
     'section.summary':       'Résumé des résultats',
     'section.gene_info':     'Descriptions des gènes',
-    'section.treatment':     'Options thérapeutiques',
+    'section.treatment':     'Options<br>thérapeutiques',
 
     # en-têtes des colonnes
     'col.gene':              'Gène',
