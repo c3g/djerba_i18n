@@ -41,6 +41,9 @@ STRINGS: dict[str, str] = {
     'col.biomarker':         'Biomarqueur',
     'col.genes':             'Gène(s)',
     'col.treatments':        'Traitement(s)',
+    'col.protein':           'Protéine',
+    'col.type':              'Type',
+    'col.depth':             'Profondeur',
 
     # renseignements patient
     'patient.name':           'Nom du patient :',

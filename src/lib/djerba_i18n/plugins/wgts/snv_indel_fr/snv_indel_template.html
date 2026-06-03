@@ -2,9 +2,18 @@
 <%
   import djerba.plugins.wgts.snv_indel.constants as constants
   from djerba.plugins.wgts.snv_indel.html import snv_indel_table_builder
+  from djerba.util.html import html_builder as hb_mod
   from djerba.util.html import html_builder
   from djerba_i18n.strings import get_strings
   t = get_strings()
+
+  # Build FR column header (replaces snv_indel_table_builder.make_header)
+  _col_names = [t['col.gene'], 'Chr.', t['col.protein'], t['col.type'], 'VAF', t['col.depth'], 'OncoKB']
+  if results.get(constants.HAS_LOH_DATA):
+      _col_names.insert(snv_indel_table_builder.INSERT_COL_INDEX, 'LOH')
+  if results.get(constants.HAS_EXPRESSION_DATA):
+      _col_names.insert(snv_indel_table_builder.INSERT_COL_INDEX, 'Expr. (%)')
+  _header_fr = hb_mod().thead(_col_names)
 %>
 
 ${html_builder().section_cells_begin("<h2>" + t['snv_indel.title'] + "</h2>", "main")}
@@ -21,7 +30,7 @@ ${html_builder().section_cells_begin("<h2>" + t['snv_indel.title'] + "</h2>", "m
 
       % if results.get(constants.ONCOGENIC_MUTATIONS) > 0:
             <table class="variants" width="100%">
-                  ${snv_indel_table_builder.make_header(results)}
+                  ${_header_fr}
                   <tbody>
                   % for row in snv_indel_table_builder.make_rows(results):
                         ${row}
