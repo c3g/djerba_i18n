@@ -1,0 +1,29 @@
+<%
+  from djerba.plugins.patient_info.plugin import main as plugin
+  from djerba_i18n.strings import get_strings
+  t = get_strings()
+%>
+
+<!-- Patient information -->
+<hr class="big-white-line" ><div class="twocellmain"><div class="oneoftwocellmain"><h2>${t['section.patient_info']}</h2></div><div class="twooftwocellmain" ><hr class="big-line" >
+
+    <table  class="info">
+      <tr>
+	<td width="22%">${t['patient.name']}</td><td width="21%"> ${results.get(plugin.PATIENT_NAME)}</td>
+	<td width="22%">${t['patient.dob']}</td><td width="36%"> ${results.get(plugin.PATIENT_DOB)}</td>
+      </tr>
+      <tr>
+	<td width="22%">${t['patient.sex']}</td><td width="21%"> ${results.get(plugin.PATIENT_SEX)}</td>
+	<td width="22%">${t['patient.requester_email']}</td><td width="36%"> <a href="mailto:${results.get(plugin.REQ_EMAIL)}">${results.get(plugin.REQ_EMAIL)}</a></td>
+      </tr>
+      <tr>
+	<td width="22%">${t['patient.licence']}</td><td width="21%"> ${results.get(plugin.PHYSICIAN_LICENCE)}</td>
+	<td width="22%">${t['patient.physician']}</td><td width="36%"> ${results.get(plugin.PHYSICIAN_NAME)}</td>
+      </tr>
+      <tr>
+	<td width="22%">${t['patient.phone']}</td><td width="21%"> ${results.get(plugin.PHYSICIAN_PHONE)}</td>
+	<td width="22%">${t['patient.hospital']}</td><td width="36%"> ${results.get(plugin.PHYSICIAN_HOSPITAL)}</td>
+      </tr>
+    </table>
+
+</div></div>
