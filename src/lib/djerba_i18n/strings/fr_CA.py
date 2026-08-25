@@ -123,6 +123,9 @@ STRINGS: dict[str, str] = {
     'landscape.tmb_cancer_cohort':     'percentile de la cohorte',
     'landscape.tmb_cancer_suffix':     '.',
     'landscape.msi_intro':             'Le statut des microsatellites était',
+    'landscape.ctdna_intro':           'Cette tumeur présentait',
+    'landscape.ctdna_candidates':      "SNV somatiques candidats à l'échelle du génome, ce qui rend l'échantillon",
+    'landscape.ctdna_assay':           "pour l'essai d'ADN circulant par SGE plasmatique de l'OICR (minimum de 4 000 SNV requis).",
     'landscape.hrd_intro':             'Cet échantillon présente des signatures compatibles avec',
     'landscape.col_biomarker':         'Biomarqueur',
     'landscape.col_call':              'Résultat',
@@ -136,8 +139,8 @@ METRIC_TEXT: dict[str, str] = {
     # TMB
     'Tumour Mutational Burden High (TMB-H, &#8805 10 coding mutations / Mb)':
         'Fardeau mutationnel tumoral élevé (TMB-H, &#8805 10 mutations codantes / Mb)',
-    'Tumour Mutational Burden Low (TMB-L, < 10 coding mutations / Mb)':
-        'Fardeau mutationnel tumoral faible (TMB-L, < 10 mutations codantes / Mb)',
+    'Tumour Mutational Burden Low (TMB-L, &lt; 10 coding mutations / Mb)':
+        'Fardeau mutationnel tumoral faible (TMB-L, &lt; 10 mutations codantes / Mb)',
     # MSI
     'Microsatellite Instability High (MSI-H)':
         'Instabilité microsatellitaire élevée (MSI-H)',

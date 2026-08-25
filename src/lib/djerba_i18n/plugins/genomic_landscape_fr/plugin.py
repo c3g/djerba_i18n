@@ -1,8 +1,8 @@
-"""fr-CA wrapper for djerba.plugins.genomic_landscape."""
+"""fr-CA wrapper for djerba_mcgill.plugins.genomic_landscape_mcgill."""
 
 import os
-from djerba.plugins.genomic_landscape.plugin import main as _Base
-import djerba.plugins.genomic_landscape.constants as glc
+from djerba_mcgill.plugins.genomic_landscape_mcgill.plugin import main as _Base
+import djerba_mcgill.plugins.genomic_landscape_mcgill.constants as glc
 from djerba_i18n.strings import get_metric_text
 
 
