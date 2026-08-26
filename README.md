@@ -113,6 +113,12 @@ was built as a wrapper plugin and removed for this reason.
 4. Register the new templates in `setup.py` under `package_data` -- a template
    that is not listed there is missing from an installed copy of the package,
    and the plugin fails only at render time.
+5. Route the merge inputs, if the wrapped plugin publishes any. Djerba looks up
+   each declared merger by its exact name, so a plugin that publishes under
+   `treatment_options_merger` delivers nothing to a merger named
+   `treatment_options_fr_merger`: the table renders empty and the only trace is
+   a `No inputs found for merger` line in the log. `merge.py` handles this for
+   fr-CA.
 
 ## What this does not translate
 

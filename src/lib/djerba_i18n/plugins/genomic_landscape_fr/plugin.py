@@ -3,6 +3,7 @@
 import os
 from djerba_mcgill.plugins.genomic_landscape_mcgill.plugin import main as _Base
 import djerba_mcgill.plugins.genomic_landscape_mcgill.constants as glc
+from djerba_i18n.merge import publish_fr
 from djerba_i18n.strings import get_metric_text
 
 
@@ -24,4 +25,4 @@ class main(_Base):
     def extract(self, config):
         data = super().extract(config)
         data['results'] = _translate_biomarkers(data['results'], get_metric_text())
-        return data
+        return publish_fr(data)
