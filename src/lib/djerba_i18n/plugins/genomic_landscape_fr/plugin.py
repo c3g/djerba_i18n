@@ -1,8 +1,8 @@
-"""fr-CA wrapper for djerba_mcgill.plugins.genomic_landscape_mcgill."""
+"""fr-CA wrapper for hmf_djerba.plugins.hmf.genomic_landscape."""
 
 import os
-from djerba_mcgill.plugins.genomic_landscape_mcgill.plugin import main as _Base
-import djerba_mcgill.plugins.genomic_landscape_mcgill.constants as glc
+from hmf_djerba.plugins.hmf.genomic_landscape.plugin import main as _Base
+import hmf_djerba.plugins.hmf.genomic_landscape.constants as glc
 from djerba_i18n.merge import publish_fr
 from djerba_i18n.strings import get_metric_text
 
@@ -11,9 +11,6 @@ def _translate_biomarkers(results: dict, translations: dict) -> dict:
     for marker in results.get(glc.BIOMARKERS, {}).values():
         if glc.METRIC_TEXT in marker:
             marker[glc.METRIC_TEXT] = translations.get(marker[glc.METRIC_TEXT], marker[glc.METRIC_TEXT])
-    ctdna = results.get(glc.CTDNA, {})
-    if glc.CTDNA_ELIGIBILITY in ctdna:
-        ctdna[glc.CTDNA_ELIGIBILITY] = translations.get(ctdna[glc.CTDNA_ELIGIBILITY], ctdna[glc.CTDNA_ELIGIBILITY])
     return results
 
 
