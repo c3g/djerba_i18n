@@ -139,7 +139,7 @@ METRIC_TEXT: dict[str, str] = {
     # TMB
     'Tumour Mutational Burden High (TMB-H, &#8805 10 coding mutations / Mb)':
         'Fardeau mutationnel tumoral élevé (TMB-H, &#8805 10 mutations codantes / Mb)',
-    'Tumour Mutational Burden Low (TMB-L, &lt; 10 coding mutations / Mb)':
+    'Tumour Mutational Burden Low (TMB-L, < 10 coding mutations / Mb)':
         'Fardeau mutationnel tumoral faible (TMB-L, &lt; 10 mutations codantes / Mb)',
     # MSI
     'Microsatellite Instability High (MSI-H)':
