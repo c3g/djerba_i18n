@@ -6,10 +6,16 @@ try:
     import djerba_mcgill.plugins.ctdna_eligibility.constants as constants
     from djerba_mcgill.plugins.ctdna_eligibility.plugin import main as _Base
 except ModuleNotFoundError as err:
-    if err.name == 'djerba_mcgill' or (err.name or '').startswith('djerba_mcgill.'):
+    if err.name == 'djerba_mcgill':
         raise ImportError(
             "Section ctdna_eligibility_fr requires the optional package djerba_mcgill, "
             "which is not installed"
+        ) from err
+    if (err.name or '').startswith('djerba_mcgill.'):
+        raise ImportError(
+            "Section ctdna_eligibility_fr requires the optional package djerba_mcgill, "
+            "but the installed djerba_mcgill does not provide plugins.ctdna_eligibility "
+            "(a version that includes the ctdna_eligibility plugin is needed)"
         ) from err
     raise
 

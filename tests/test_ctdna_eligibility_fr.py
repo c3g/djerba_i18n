@@ -29,8 +29,19 @@ from djerba.util.render_mako import mako_renderer
 from djerba_i18n.strings import get_metric_text, get_strings
 from djerba_i18n.strings import en, fr_CA
 
-HAS_MCGILL = importlib.util.find_spec('djerba_mcgill') is not None
-needs_mcgill = unittest.skipUnless(HAS_MCGILL, 'djerba_mcgill is not installed')
+
+
+def _has_mcgill_ctdna():
+    """True only when djerba_mcgill provides plugins.ctdna_eligibility"""
+    try:
+        return importlib.util.find_spec('djerba_mcgill.plugins.ctdna_eligibility') is not None
+    except ModuleNotFoundError:
+        return False
+
+
+HAS_MCGILL = _has_mcgill_ctdna()
+needs_mcgill = unittest.skipUnless(
+    HAS_MCGILL, 'djerba_mcgill with plugins.ctdna_eligibility is not installed')
 
 FR_NAME = 'ctdna_eligibility_fr'
 BASE_NAME = 'ctdna_eligibility'
@@ -153,6 +164,29 @@ class TestMissingMcgill(unittest.TestCase):
         self.assertEqual(out.returncode, 0, out.stderr)
         self.assertTrue(out.stdout.startswith('ImportError '), out.stdout)
         self.assertIn('requires the optional package djerba_mcgill', out.stdout)
+        self.assertIn('ModuleNotFoundError', out.stdout)
+
+    def test_outdated_djerba_mcgill_message(self):
+        # djerba_mcgill is importable but has no plugins.ctdna_eligibility
+        code = (
+            "import sys, types\n"
+            "for name in ('djerba_mcgill', 'djerba_mcgill.plugins'):\n"
+            "    m = types.ModuleType(name)\n"
+            "    m.__path__ = []\n"
+            "    sys.modules[name] = m\n"
+            "try:\n"
+            "    import djerba_i18n.plugins.ctdna_eligibility_fr.plugin\n"
+            "except ImportError as err:\n"
+            "    print(type(err).__name__, err, type(err.__cause__).__name__)\n"
+        )
+        env = dict(os.environ, DJERBA_PACKAGES=PACKAGES_FR)
+        with tempfile.TemporaryDirectory() as tmp:
+            out = subprocess.run([sys.executable, '-c', code],
+                                 capture_output=True, text=True, cwd=tmp, env=env)
+        self.assertEqual(out.returncode, 0, out.stderr)
+        self.assertIn('requires the optional package djerba_mcgill', out.stdout)
+        self.assertIn('does not provide plugins.ctdna_eligibility', out.stdout)
+        self.assertNotIn('not installed', out.stdout)
         self.assertIn('ModuleNotFoundError', out.stdout)
 
     def test_loading_section_fails_naming_djerba_mcgill(self):

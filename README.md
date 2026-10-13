@@ -101,9 +101,15 @@ are unchanged. With `DJERBA_LOCALE=en`, or for a key without translation, the
 text is English.
 
 djerba_mcgill must be installed (it does not need to be in `DJERBA_PACKAGES`)
-but only for this section. Importing `djerba_i18n` or any other plugin does not
-import it. Loading `ctdna_eligibility_fr` without it fails with an error that
-names djerba_mcgill.
+but only for this section, and it must be a version that contains the
+`ctdna_eligibility` plugin (REQ-002, commit b9323a5). Its version number does not
+tell: older copies and this one are both 0.1.0. Importing `djerba_i18n` or any
+other plugin does not import it. Loading `ctdna_eligibility_fr` without a
+suitable djerba_mcgill makes the loader raise `DjerbaLoadError`, whose own
+`str()` is empty. The cause, an `ImportError` chained as `__cause__` and also
+written to the loader's log line `Cannot load
+djerba_i18n.plugins.ctdna_eligibility_fr.plugin: ...`, names djerba_mcgill and says
+whether it is not installed or lacks `plugins.ctdna_eligibility`.
 
 ## Strings
 
