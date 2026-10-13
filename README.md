@@ -5,22 +5,25 @@ package. Nothing in Djerba is modified: the wrappers inherit every plugin's
 logic and override only where the template is looked up.
 
 Built for reports generated from **GenPipes** output, on top of **Djerba** and
-**djerba_mcgill**.
+**hmf_djerba**.
 
 ## Requirements
 
-- `djerba` >= 1.12.0
-- `djerba_mcgill`
+- `djerba` == 1.13.0 (pinned by hmf_djerba)
+- `hmf_djerba`
+- Python >= 3.13 (required by hmf_djerba)
 
-djerba_mcgill is not optional. `genomic_landscape_fr` inherits from
-`genomic_landscape_mcgill`, which reads CHORD and PURPLE -- the files GenPipes
-produces. The stock genomic landscape reads HRDetect and msisensor instead, and
-fails on GenPipes input.
+hmf_djerba is not optional. `genomic_landscape_fr` inherits from
+`hmf.genomic_landscape`, which reads CHORD and PURPLE. The stock genomic
+landscape reads HRDetect and msisensor instead.
+
+`setup.py` does not declare `install_requires`, so install djerba and hmf_djerba
+separately. djerba_mcgill is not required.
 
 ## Activation
 
 ```bash
-export DJERBA_PACKAGES=djerba:djerba_mcgill:djerba_i18n
+export DJERBA_PACKAGES=djerba:hmf_djerba:djerba_i18n
 export DJERBA_LOCALE=fr-CA
 ```
 
@@ -59,6 +62,22 @@ class main(_Base):
 `genomic_landscape_fr` is the exception: it also post-processes `extract()` to
 translate the biomarker text values, which are produced in Python rather than in
 the template.
+
+## genomic_landscape_fr input
+
+`genomic_landscape_fr` takes the parameters of `hmf.genomic_landscape`
+unchanged. `hrd_path` (the CHORD output) comes from the INI or from `path_info`
+with workflow `hrDetect`, and `msi_file` from `path_info` with workflow
+`purple`. When neither gives `hrd_path`, configuration fails.
+
+Earlier versions inherited from djerba_mcgill's `genomic_landscape_mcgill`, which
+has been removed. The changes against those versions are:
+
+- There is no research mode without CHORD. The placeholder that stood in for a
+  missing CHORD file is gone, so a report without a CHORD file can no longer be
+  generated.
+- The microsatellite sentence is always shown, as in the hmf template.
+- The section has no ctDNA eligibility sentence.
 
 ## Strings
 
@@ -123,10 +142,24 @@ was built as a wrapper plugin and removed for this reason.
 ## What this does not translate
 
 - Clinical data: gene names, variants, therapies, OncoTree codes.
-- Strings built by Djerba utility classes rather than by a template -- for
-  example the HRD and MSI "not reportable" messages in the genomic landscape.
+- Strings built by Djerba utility classes rather than by a template. For
+  example, the genomic landscape table rows that hmf_djerba's `render.py` builds
+  stay in English: HRD when CHORD could not make a call ("HRD score could not be
+  determined (reason: ...)") and MSI `UNKNOWN`.
+- CHORD remarks that hmf_djerba does not recognise ("unrecognized CHORD remark
+  ..."), which have no fixed text to translate.
 - Any plugin without a wrapper here.
 - Counts are written as `{n} option(s)`; there is no pluralisation system.
+
+## Tests
+
+`tests/` is not part of the installed package. The tests need djerba and
+hmf_djerba installed, but no network, OncoKB or R. Run them against an installed
+copy, from a directory outside the checkout:
+
+```bash
+python -m unittest discover -s <checkout>/tests
+```
 
 ## Note on the generated HTML
 
