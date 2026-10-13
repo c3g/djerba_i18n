@@ -123,9 +123,12 @@ STRINGS: dict[str, str] = {
     'landscape.tmb_cancer_cohort':     'percentile de la cohorte',
     'landscape.tmb_cancer_suffix':     '.',
     'landscape.msi_intro':             'Le statut des microsatellites était',
-    'landscape.ctdna_intro':           'Cette tumeur présentait',
-    'landscape.ctdna_candidates':      "SNV somatiques candidats à l'échelle du génome, ce qui rend l'échantillon",
-    'landscape.ctdna_assay':           "pour l'essai d'ADN circulant par SGE plasmatique de l'OICR (minimum de 4 000 SNV requis).",
+    'ctdna.title':                     "Éligibilité de l'ADN tumoral circulant",
+    'ctdna.intro':                     'Cette tumeur présentait',
+    'ctdna.candidates':                "SNV somatiques candidats à l'échelle du génome, ce qui rend l'échantillon",
+    'ctdna.assay':                     "pour l'essai d'ADN circulant par SGE plasmatique de l'OICR (minimum de 4 000 SNV requis).",
+    'ctdna.unavailable_intro':         "L'éligibilité à l'essai d'ADN circulant par SGE plasmatique de l'OICR est",
+    'ctdna.unavailable_reason':        " : le nombre de SNV somatiques candidats n'était pas disponible.",
     'landscape.hrd_intro':             'Cet échantillon présente des signatures compatibles avec',
     'landscape.col_biomarker':         'Biomarqueur',
     'landscape.col_call':              'Résultat',
@@ -158,4 +161,5 @@ METRIC_TEXT: dict[str, str] = {
     # ctDNA eligibility
     'eligible':   'éligible',
     'ineligible': 'non éligible',
+    'eligibility unknown': 'éligibilité inconnue',
 }

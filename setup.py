@@ -7,6 +7,7 @@ setup(
     packages=find_packages(where="src/lib"),
     package_data={
         "djerba_i18n.plugins.genomic_landscape_fr": ["*.html"],
+        "djerba_i18n.plugins.ctdna_eligibility_fr": ["*.html"],
         "djerba_i18n.plugins.patient_info_fr":       ["*.html"],
         "djerba_i18n.plugins.summary_fr":            ["*.html"],
         "djerba_i18n.plugins.case_overview_fr":     ["*.html"],
