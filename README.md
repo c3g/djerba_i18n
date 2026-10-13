@@ -18,7 +18,8 @@ hmf_djerba is not optional. `genomic_landscape_fr` inherits from
 landscape reads HRDetect and msisensor instead.
 
 `setup.py` does not declare `install_requires`, so install djerba and hmf_djerba
-separately. djerba_mcgill is not required.
+separately. djerba_mcgill is optional: only `ctdna_eligibility_fr` needs it, and
+every other section works without it.
 
 ## Activation
 
@@ -44,7 +45,8 @@ same INI as the English one, with the same parameters:
 ```
 
 `patient_info_fr` and `summary_fr` are also available; GenPipes does not write
-those sections.
+those sections. `ctdna_eligibility_fr` is also available when djerba_mcgill is
+installed.
 
 ## How the wrappers work
 
@@ -77,7 +79,37 @@ has been removed. The changes against those versions are:
   missing CHORD file is gone, so a report without a CHORD file can no longer be
   generated.
 - The microsatellite sentence is always shown, as in the hmf template.
-- The section has no ctDNA eligibility sentence.
+- The section has no ctDNA eligibility sentence. ctDNA eligibility is its own
+  section, `ctdna_eligibility_fr` (below).
+
+## ctdna_eligibility_fr
+
+French version of the `ctdna_eligibility` section of djerba_mcgill. It inherits
+`djerba_mcgill.plugins.ctdna_eligibility.plugin.main`, so `configure`, the
+parameters (`ctdna_file`, or `path_info` with workflow `mrdetect_filter_only`),
+the errors and the 4,000 SNV cutoff are the original ones. The INI section
+takes the same parameters as `[ctdna_eligibility]`:
+
+```ini
+[ctdna_eligibility_fr]
+```
+
+It translates the section title, the sentence with the candidate SNV count and
+the sentence for when the count is not available, plus the values `eligible`,
+`ineligible` and `eligibility unknown` of `ctDNA_eligibility`. The other results
+are unchanged. With `DJERBA_LOCALE=en`, or for a key without translation, the
+text is English.
+
+djerba_mcgill must be installed (it does not need to be in `DJERBA_PACKAGES`)
+but only for this section, and it must be a version that contains the
+`ctdna_eligibility` plugin (djerba_mcgill commit b9323a5). Its version number does not
+tell: older copies and this one are both 0.1.0. Importing `djerba_i18n` or any
+other plugin does not import it. Loading `ctdna_eligibility_fr` without a
+suitable djerba_mcgill makes the loader raise `DjerbaLoadError`, whose own
+`str()` is empty. The cause, an `ImportError` chained as `__cause__` and also
+written to the loader's log line `Cannot load
+djerba_i18n.plugins.ctdna_eligibility_fr.plugin: ...`, names djerba_mcgill and says
+whether it is not installed or lacks `plugins.ctdna_eligibility`.
 
 ## Strings
 
@@ -94,8 +126,9 @@ strings/fr_CA.py   translation
 to English and a partial translation never breaks a report.
 
 Keys are namespaced by the component that uses them: `section.*`, `col.*`,
-`patient.*`, `treatment.*` are shared; `case_overview.*`, `snv_indel.*`, `cnv.*`
-and `landscape.*` belong to their plugin.
+`patient.*`, `treatment.*` are shared; `case_overview.*`, `snv_indel.*`, `cnv.*`,
+`landscape.*` and `ctdna.*` belong to their plugin (`ctdna.*` to
+`ctdna_eligibility_fr`; it replaces the former unused `landscape.ctdna_*`).
 
 `format.py` holds locale-aware formatting that the string catalog cannot express
 -- currently ordinals, since Djerba's `make_ordinal()` only produces English

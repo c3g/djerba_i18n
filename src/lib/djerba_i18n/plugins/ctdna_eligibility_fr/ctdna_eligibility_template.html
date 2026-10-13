@@ -1,0 +1,19 @@
+<%
+  import djerba_mcgill.plugins.ctdna_eligibility.constants as constants
+  from djerba.util.html import html_builder
+  from djerba_i18n.strings import get_strings
+  t = get_strings()
+%>
+
+<!-- ctDNA eligibility -->
+${html_builder().section_cells_begin("<h2>" + t['ctdna.title'] + "</h2>", "main")}
+
+      <p>
+            % if results.get(constants.CAN_REPORT_CTDNA):
+            ${t['ctdna.intro']} <strong>${html_builder().k_comma_format(results.get(constants.CTDNA).get(constants.CTDNA_CANDIDATES))}</strong> ${t['ctdna.candidates']} <strong>${results.get(constants.CTDNA).get(constants.CTDNA_ELIGIBILITY)}</strong> ${t['ctdna.assay']}
+            % else:
+            ${t['ctdna.unavailable_intro']} <strong>${results.get(constants.CTDNA).get(constants.CTDNA_ELIGIBILITY)}</strong>${t['ctdna.unavailable_reason']}
+            % endif
+      </p>
+
+${html_builder().section_cells_end()}
