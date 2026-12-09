@@ -1,25 +1,24 @@
 # djerba-i18n
 
-French (fr-CA) translation of Djerba report sections, as a Djerba extension
-package. Nothing in Djerba is modified: the wrappers inherit every plugin's
-logic and override only where the template is looked up.
+French (fr-CA) version of Djerba report sections. It is a Djerba extension
+package and it does not modify Djerba: each wrapper inherits the logic of its
+plugin and only changes where the template is looked up.
 
-Built for reports generated from **GenPipes** output, on top of **Djerba** and
-**hmf_djerba**.
+We use it for reports from **GenPipes** and **oncoanalyser** output, with
+**Djerba** and **hmf_djerba**.
 
 ## Requirements
 
 - `djerba` == 1.13.0 (pinned by hmf_djerba)
-- `hmf_djerba`
+- `hmf_djerba` (tested with 0.0.5)
 - Python >= 3.13 (required by hmf_djerba)
 
-hmf_djerba is not optional. `genomic_landscape_fr` inherits from
-`hmf.genomic_landscape`, which reads CHORD and PURPLE. The stock genomic
-landscape reads HRDetect and msisensor instead.
+hmf_djerba is required. `genomic_landscape_fr` inherits from
+`hmf.genomic_landscape`, which reads CHORD and PURPLE. The genomic landscape of
+stock Djerba reads HRDetect and msisensor.
 
-`setup.py` does not declare `install_requires`, so install djerba and hmf_djerba
-separately. djerba_mcgill is optional: only `ctdna_eligibility_fr` needs it, and
-every other section works without it.
+`setup.py` has no `install_requires`, so djerba and hmf_djerba are installed
+separately. djerba_mcgill is optional, only `ctdna_eligibility_fr` needs it.
 
 ## Activation
 
@@ -28,11 +27,10 @@ export DJERBA_PACKAGES=djerba:hmf_djerba:djerba_i18n
 export DJERBA_LOCALE=fr-CA
 ```
 
-`DJERBA_LOCALE` must be set explicitly. There is no auto-detection of the system
-locale, which is the safer default in a clinical setting.
+`DJERBA_LOCALE` has to be set. The system locale is not used.
 
-Then use the `_fr` section names in the INI. A French report is otherwise the
-same INI as the English one, with the same parameters:
+In the INI, use the section names with `_fr`. The rest of the INI is the same
+as for the English report, with the same parameters:
 
 ```ini
 [case_overview_fr]
@@ -44,9 +42,8 @@ same INI as the English one, with the same parameters:
 [supplement.body]
 ```
 
-`patient_info_fr` and `summary_fr` are also available; GenPipes does not write
-those sections. `ctdna_eligibility_fr` is also available when djerba_mcgill is
-installed.
+`patient_info_fr` and `summary_fr` also exist (GenPipes does not write these
+sections). `ctdna_eligibility_fr` works when djerba_mcgill is installed.
 
 If the report uses the hmf_djerba sections, use their French versions. The
 parameters are the same as in the hmf sections:
@@ -59,9 +56,9 @@ parameters are the same as in the hmf sections:
 
 ## How the wrappers work
 
-Every Djerba plugin renders through `mako_renderer(self.get_module_dir())`, so
-the template is looked up in the directory holding `plugin.py`. A wrapper
-overrides that one method and ships the translated template beside it:
+Djerba plugins render with `mako_renderer(self.get_module_dir())`, so the
+template is taken from the folder of `plugin.py`. The wrapper overrides only
+this method and has the translated template in its own folder:
 
 ```python
 class main(_Base):
@@ -69,145 +66,125 @@ class main(_Base):
         return os.path.dirname(os.path.abspath(__file__))
 ```
 
-`configure`, `extract` and validation are inherited unchanged.
-`genomic_landscape_fr` is the exception: it also post-processes `extract()` to
-translate the biomarker text values, which are produced in Python rather than in
-the template.
+`configure`, `extract` and the validation come from the original plugin.
+The exception is `genomic_landscape_fr`: after `extract()` it also translates
+the biomarker texts, because they are made in Python and not in the template.
 
 ## genomic_landscape_fr input
 
-`genomic_landscape_fr` takes the parameters of `hmf.genomic_landscape`
-unchanged. `hrd_path` (the CHORD output) comes from the INI or from `path_info`
-with workflow `hrDetect`, and `msi_file` from `path_info` with workflow
-`purple`. When neither gives `hrd_path`, configuration fails.
-
-Earlier versions inherited from djerba_mcgill's `genomic_landscape_mcgill`, which
-has been removed. The changes against those versions are:
-
-- There is no research mode without CHORD. The placeholder that stood in for a
-  missing CHORD file is gone, so a report without a CHORD file can no longer be
-  generated.
-- The microsatellite sentence is always shown, as in the hmf template.
-- The section has no ctDNA eligibility sentence. ctDNA eligibility is its own
-  section, `ctdna_eligibility_fr` (below).
+Same parameters as `hmf.genomic_landscape`. `hrd_path` (CHORD output) comes
+from the INI or from `path_info` with workflow `hrDetect`, and `msi_file` from
+`path_info` with workflow `purple`. If there is no `hrd_path`, configure fails.
 
 ## ctdna_eligibility_fr
 
 French version of the `ctdna_eligibility` section of djerba_mcgill. It inherits
-`djerba_mcgill.plugins.ctdna_eligibility.plugin.main`, so `configure`, the
+from `djerba_mcgill.plugins.ctdna_eligibility.plugin.main`, so `configure`, the
 parameters (`ctdna_file`, or `path_info` with workflow `mrdetect_filter_only`),
-the errors and the 4,000 SNV cutoff are the original ones. The INI section
-takes the same parameters as `[ctdna_eligibility]`:
+the errors and the cutoff of 4,000 SNVs are the original ones. The INI section
+has the same parameters as `[ctdna_eligibility]`:
 
 ```ini
 [ctdna_eligibility_fr]
 ```
 
-It translates the section title, the sentence with the candidate SNV count and
-the sentence for when the count is not available, plus the values `eligible`,
-`ineligible` and `eligibility unknown` of `ctDNA_eligibility`. The other results
-are unchanged. With `DJERBA_LOCALE=en`, or for a key without translation, the
-text is English.
+It translates the title, the sentence with the number of candidate SNVs, the
+sentence when this number is not available, and the values `eligible`,
+`ineligible` and `eligibility unknown` of `ctDNA_eligibility`. Other results do
+not change. With `DJERBA_LOCALE=en`, or for a key with no translation, the text
+is in English.
 
-djerba_mcgill must be installed (it does not need to be in `DJERBA_PACKAGES`)
-but only for this section, and it must be a version that contains the
-`ctdna_eligibility` plugin (djerba_mcgill commit b9323a5). Its version number does not
-tell: older copies and this one are both 0.1.0. Importing `djerba_i18n` or any
-other plugin does not import it. Loading `ctdna_eligibility_fr` without a
-suitable djerba_mcgill makes the loader raise `DjerbaLoadError`, whose own
-`str()` is empty. The cause, an `ImportError` chained as `__cause__` and also
-written to the loader's log line `Cannot load
-djerba_i18n.plugins.ctdna_eligibility_fr.plugin: ...`, names djerba_mcgill and says
-whether it is not installed or lacks `plugins.ctdna_eligibility`.
+djerba_mcgill must be installed for this section (not in `DJERBA_PACKAGES`),
+with the `ctdna_eligibility` plugin (commit b9323a5; the version number is 0.1.0
+in old copies too, so it does not help). Without it the loader raises
+`DjerbaLoadError`, and the reason is in the log line
+`Cannot load ...ctdna_eligibility_fr.plugin`.
 
 ## Strings
 
-Python dicts, not gettext: no `.po` compilation step, no external tooling, and
-the catalogs stay diff-friendly and reviewable in a pull request. The volume is
-around 80 keys per locale.
+The texts are Python dicts, not gettext. There is no `.po` step or other tool,
+and a change in the texts is easy to review in a pull request. Each locale has
+about 120 keys.
 
 ```
 strings/en.py      authoritative base, full coverage
 strings/fr_CA.py   translation
 ```
 
-`locale.py` defines a per-key fallback chain, so a missing French key falls back
-to English and a partial translation never breaks a report.
+`locale.py` has a fallback per key: if a French key is missing, the English
+text is used, so a translation that is not complete does not break the report.
 
-Keys are namespaced by the component that uses them: `section.*`, `col.*`,
-`patient.*`, `treatment.*` are shared; `case_overview.*`, `snv_indel.*`, `cnv.*`,
-`landscape.*` and `ctdna.*` belong to their plugin (`ctdna.*` to
-`ctdna_eligibility_fr`; it replaces the former unused `landscape.ctdna_*`).
+Keys start with the component that uses them. `section.*`, `col.*`, `patient.*`
+and `treatment.*` are shared; `case_overview.*`, `snv_indel.*`, `cnv.*`,
+`fusion.*`, `landscape.*` and `ctdna.*` are for their plugin.
 
-`format.py` holds locale-aware formatting that the string catalog cannot express
--- currently ordinals, since Djerba's `make_ordinal()` only produces English
-suffixes and French needs `1er` / `2e`.
+`format.py` has formatting that depends on the locale and can not be done with
+the strings. For now only ordinals: Djerba's `make_ordinal()` gives English
+suffixes, and in French it is `1er` / `2e`.
 
 For long words in section titles, use `&shy;` (`&#8203;` after a slash). The
 word is cut only when it does not fit in the title column.
 
-## Naming rules Djerba imposes
+## Naming rules of Djerba
 
-Djerba infers the component type from the section-name suffix, so a wrapper
-merger must keep `_merger` at the end:
+Djerba knows the type of component from the end of the section name, so a
+merger wrapper has to end with `_merger`:
 
 - `treatment_options_fr_merger` -- correct
 - `treatment_options_merger_fr` -- not recognised as a merger
 
-Mergers also need a `merger_schema.json` in their module directory; the wrapper
-carries a copy of the original, which does not change between locales.
+Mergers also need a `merger_schema.json` in their folder. The wrapper has a copy
+of the original one, it is the same in all locales.
 
-Sub-namespaced plugins such as `wgts.snv_indel` need the matching package tree
-with an `__init__.py` at every level.
+Plugins with sub-names, like `wgts.snv_indel`, need the same folder tree with
+an `__init__.py` in each level.
 
 ## The appendix is not in this package
 
-`supplement.body` resolves its templates from the `template_dir` INI parameter
-rather than from `get_module_dir()`, so a wrapper plugin would ignore that
-parameter and lose whatever branding it points at. The French appendix is
-therefore a set of translated resources inside the supplement template
-directory, selected by a suffix the template derives from `DJERBA_LOCALE`. One
-was built as a wrapper plugin and removed for this reason.
+`supplement.body` takes its templates from the `template_dir` parameter of the
+INI, not from `get_module_dir()`. A wrapper would ignore this parameter and
+lose the branding of that folder. So the French appendix is in the template
+folder itself: translated resources selected with `DJERBA_LOCALE`, or a separate
+French folder given in `template_dir`.
 
 ## Adding a locale
 
 1. `strings/<tag>.py` with a `STRINGS` dict, copied from `en.py` and translated.
-2. A fallback chain entry in `locale.py`.
-3. One wrapper directory per plugin, following the pattern above.
-4. Register the new templates in `setup.py` under `package_data` -- a template
-   that is not listed there is missing from an installed copy of the package,
-   and the plugin fails only at render time.
-5. Route the merge inputs, if the wrapped plugin publishes any. Djerba looks up
-   each declared merger by its exact name, so a plugin that publishes under
-   `treatment_options_merger` delivers nothing to a merger named
-   `treatment_options_fr_merger`: the table renders empty and the only trace is
-   a `No inputs found for merger` line in the log. `merge.py` handles this for
-   fr-CA.
+2. The fallback for the new locale in `locale.py`.
+3. One wrapper folder for each plugin, like above.
+4. The new templates in `package_data` of `setup.py`. If a template is not there,
+   it is missing in the installed package and the plugin fails only when the
+   report is rendered.
+5. The merge inputs, if the plugin publishes some. Djerba looks for each merger
+   by its exact name, so a plugin that publishes under `treatment_options_merger`
+   gives nothing to `treatment_options_fr_merger`. The table is empty and the
+   only sign is a `No inputs found for merger` line in the log. For fr-CA this is
+   done in `merge.py`.
 
-## What this does not translate
+## What is not translated
 
 - Clinical data: gene names, variants, therapies, OncoTree codes.
-- Strings built by Djerba utility classes rather than by a template. For
-  example, the genomic landscape table rows that hmf_djerba's `render.py` builds
-  stay in English: HRD when CHORD could not make a call ("HRD score could not be
+- Texts made by Djerba classes and not by a template. For example, the rows
+  of the genomic landscape table made by `render.py` of hmf_djerba stay in
+  English: HRD when CHORD can not make a call ("HRD score could not be
   determined (reason: ...)") and MSI `UNKNOWN`.
-- CHORD remarks that hmf_djerba does not recognise ("unrecognized CHORD remark
-  ..."), which have no fixed text to translate.
-- Any plugin without a wrapper here.
-- Counts are written as `{n} option(s)`; there is no pluralisation system.
+- CHORD remarks that hmf_djerba does not know ("unrecognized CHORD remark
+  ..."), they have no fixed text to translate.
+- Plugins with no wrapper here.
+- Counts are written as `{n} option(s)`, there is no plural handling.
 
 ## Tests
 
-`tests/` is not part of the installed package. The tests need djerba and
-hmf_djerba installed, but no network, OncoKB or R. Run them against an installed
-copy, from a directory outside the checkout:
+`tests/` is not in the installed package. The tests need djerba and hmf_djerba
+installed, but not network, OncoKB or R. Run them with the installed package,
+from a folder outside the checkout:
 
 ```bash
 python -m unittest discover -s <checkout>/tests
 ```
 
-## Note on the generated HTML
+## Note on the HTML
 
-Djerba's HTML targets conversion to a clinical PDF through wkhtmltopdf, not web
-display: the CSS forces Arial, an 8.5in width and a medical-report column
-layout. It looks dense in a browser, which is intended.
+The HTML of Djerba is made for the PDF (wkhtmltopdf), not for a browser: the CSS
+uses Arial, a width of 8.5in and the columns of a medical report. In a browser
+it looks dense, this is normal.
