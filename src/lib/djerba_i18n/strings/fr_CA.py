@@ -113,6 +113,16 @@ STRINGS: dict[str, str] = {
     'cnv.gains_note':   'Les régions avec de grandes amplifications du nombre de copies (≥ 6 CN) sont indiquées par ▲ dans le graphique ci-dessous.',
     'cnv.expr_legend':  "Percentile d'expression de l'ARNm du gène, ou NA si les données de référence ne sont pas disponibles",
 
+    # fusions
+    'fusion.title':             'FUSIONS ET VARIANTS STRUC&shy;TURAUX',
+    'fusion.genes_subject':     'gène(s) cancéreux ont subi un réarrangement.',
+    'fusion.oncogenic':         'fusion(s) étaient oncogéniques selon OncoKB et',
+    'fusion.nccn':              'réarrangement(s) figuraient dans le recueil de biomarqueurs du NCCN.',
+    'fusion.col_rearrangement': 'Réarrangement',
+    'fusion.col_frame':         'Cadre de lecture',
+    'fusion.col_effect':        'Effet de la mutation',
+    'fusion.col_actionability': 'Actionnabilité',
+
     # paysage génomique
     'landscape.title':                 'Paysage génomique',
     'landscape.tmb_intro':             'Le taux de mutations tumorales (TMT) était de',

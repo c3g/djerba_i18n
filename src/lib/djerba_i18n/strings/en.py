@@ -113,6 +113,16 @@ STRINGS: dict[str, str] = {
     'cnv.gains_note':   'Regions with large copy number gains (≥ 6 CN) marked as ▲ in plot below.',
     'cnv.expr_legend':  'Expression Percentile for gene mRNA, or NA if comparison data is not available',
 
+    # fusions
+    'fusion.title':             'FUSIONS AND STRUCTURAL VARIANTS',
+    'fusion.genes_subject':     'cancer gene(s) were subject to rearrangement.',
+    'fusion.oncogenic':         'fusion(s) were oncogenic according to OncoKB and',
+    'fusion.nccn':              'rearrangement(s) appeared in the NCCN biomarker compendium.',
+    'fusion.col_rearrangement': 'Rearrangement',
+    'fusion.col_frame':         'CDS Frame',
+    'fusion.col_effect':        'Mutation Effect',
+    'fusion.col_actionability': 'Actionability',
+
     # genomic landscape
     'landscape.title':                 'Genomic Landscape',
     'landscape.tmb_intro':             'Tumour Mutation Burden (TMB) was',
