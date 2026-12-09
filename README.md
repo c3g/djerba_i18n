@@ -48,6 +48,15 @@ same INI as the English one, with the same parameters:
 those sections. `ctdna_eligibility_fr` is also available when djerba_mcgill is
 installed.
 
+If the report uses the hmf_djerba sections, use their French versions. The
+parameters are the same as in the hmf sections:
+
+```ini
+[hmf.wgts.snv_indel_fr]       # instead of wgts.snv_indel_fr
+[hmf.wgts.cnv_purple_fr]      # instead of wgts.cnv_purple_fr
+[hmf.fusion_fr]
+```
+
 ## How the wrappers work
 
 Every Djerba plugin renders through `mako_renderer(self.get_module_dir())`, so
@@ -133,6 +142,9 @@ Keys are namespaced by the component that uses them: `section.*`, `col.*`,
 `format.py` holds locale-aware formatting that the string catalog cannot express
 -- currently ordinals, since Djerba's `make_ordinal()` only produces English
 suffixes and French needs `1er` / `2e`.
+
+For long words in section titles, use `&shy;` (`&#8203;` after a slash). The
+word is cut only when it does not fit in the title column.
 
 ## Naming rules Djerba imposes
 
