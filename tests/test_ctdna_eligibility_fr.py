@@ -139,14 +139,14 @@ class TestMissingMcgill(unittest.TestCase):
             "import importlib, logging, tempfile\n"
             "import djerba_i18n\n"
             "import djerba_i18n.plugins.ctdna_eligibility_fr\n"
-            "for m in ('case_overview_fr', 'patient_info_fr', 'summary_fr', 'genomic_landscape_fr',\n"
+            "for m in ('case_overview_fr', 'patient_info_fr', 'summary_fr', 'hmf.genomic_landscape_fr',\n"
             "          'wgts.snv_indel_fr', 'wgts.cnv_purple_fr'):\n"
             "    importlib.import_module('djerba_i18n.plugins.' + m + '.plugin')\n"
             "from djerba.core.loaders import plugin_loader\n"
             "from djerba.core.workspace import workspace\n"
             "with tempfile.TemporaryDirectory() as tmp:\n"
             "    plugin_loader(log_level=logging.ERROR).load(\n"
-            "        'genomic_landscape_fr', workspace(tmp, log_level=logging.ERROR))\n"
+            "        'hmf.genomic_landscape_fr', workspace(tmp, log_level=logging.ERROR))\n"
             "print('OK')\n"
         )
         out = self.run_code(code, 'djerba:hmf_djerba:djerba_i18n')

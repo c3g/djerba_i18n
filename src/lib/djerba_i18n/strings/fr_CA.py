@@ -25,7 +25,7 @@ STRINGS: dict[str, str] = {
     'section.patient_info':  'Patient et médecin',
     'section.summary':       'Résumé des résultats',
     'section.gene_info':     'Descriptions des gènes',
-    'section.treatment':     'Options<br>thérapeutiques',
+    'section.treatment':     'Options<br>thérapeu&shy;tiques',
 
     # en-têtes des colonnes
     'col.gene':              'Gène',
@@ -93,7 +93,7 @@ STRINGS: dict[str, str] = {
     'case_overview.report_id':           'ID du rapport :',
 
     # snv / indels
-    'snv_indel.title':         'SNV et<br>insertions/délétions',
+    'snv_indel.title':         'SNV et<br>insertions/&#8203;délétions',
     'snv_indel.detected':      "mutation(s) somatique(s) ont été détectée(s) dans des régions exoniques ou d'épissage,",
     'snv_indel.coding':        'dont',
     'snv_indel.coding_end':    'ont touché une séquence codante,',
@@ -112,6 +112,16 @@ STRINGS: dict[str, str] = {
     'cnv.oncogenic_end':'correspondent à une altération oncogénique, telle que définie par OncoKB.',
     'cnv.gains_note':   'Les régions avec de grandes amplifications du nombre de copies (≥ 6 CN) sont indiquées par ▲ dans le graphique ci-dessous.',
     'cnv.expr_legend':  "Percentile d'expression de l'ARNm du gène, ou NA si les données de référence ne sont pas disponibles",
+
+    # fusions
+    'fusion.title':             'FUSIONS ET VARIANTS STRUC&shy;TURAUX',
+    'fusion.genes_subject':     'gène(s) cancéreux ont subi un réarrangement.',
+    'fusion.oncogenic':         'fusion(s) étaient oncogéniques selon OncoKB et',
+    'fusion.nccn':              'réarrangement(s) figuraient dans le recueil de biomarqueurs du NCCN.',
+    'fusion.col_rearrangement': 'Réarrangement',
+    'fusion.col_frame':         'Cadre de lecture',
+    'fusion.col_effect':        'Effet de la mutation',
+    'fusion.col_actionability': 'Actionnabilité',
 
     # paysage génomique
     'landscape.title':                 'Paysage génomique',
