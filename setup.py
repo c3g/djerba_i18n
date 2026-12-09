@@ -3,6 +3,7 @@ from setuptools import setup, find_packages
 setup(
     name="djerba-i18n",
     version="1.0.0",
+    python_requires=">=3.13",
     package_dir={"": "src/lib"},
     packages=find_packages(where="src/lib"),
     package_data={
