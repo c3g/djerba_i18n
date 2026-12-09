@@ -13,9 +13,9 @@ We use it for reports from **GenPipes** and **oncoanalyser** output, with
 - `hmf_djerba` (tested with 0.0.5)
 - Python >= 3.13 (required by hmf_djerba)
 
-hmf_djerba is required. `genomic_landscape_fr` inherits from
+hmf_djerba is required. `hmf.genomic_landscape_fr` inherits from
 `hmf.genomic_landscape`, which reads CHORD and PURPLE. The genomic landscape of
-stock Djerba reads HRDetect and msisensor.
+stock Djerba reads HRDetect and msisensor, and it has no French version for now.
 
 `setup.py` has no `install_requires`, so djerba and hmf_djerba are installed
 separately. djerba_mcgill is optional, only `ctdna_eligibility_fr` needs it.
@@ -36,7 +36,7 @@ as for the English report, with the same parameters:
 [case_overview_fr]
 [wgts.snv_indel_fr]
 [wgts.cnv_purple_fr]          # only when PURPLE CNV data is available
-[genomic_landscape_fr]
+[hmf.genomic_landscape_fr]
 [treatment_options_fr_merger]
 [gene_information_fr_merger]
 [supplement.body]
@@ -67,10 +67,10 @@ class main(_Base):
 ```
 
 `configure`, `extract` and the validation come from the original plugin.
-The exception is `genomic_landscape_fr`: after `extract()` it also translates
+The exception is `hmf.genomic_landscape_fr`: after `extract()` it also translates
 the biomarker texts, because they are made in Python and not in the template.
 
-## genomic_landscape_fr input
+## hmf.genomic_landscape_fr input
 
 Same parameters as `hmf.genomic_landscape`. `hrd_path` (CHORD output) comes
 from the INI or from `path_info` with workflow `hrDetect`, and `msi_file` from

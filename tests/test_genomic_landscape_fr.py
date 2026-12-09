@@ -1,5 +1,5 @@
 """
-Tests for the genomic_landscape_fr wrapper over hmf_djerba's hmf.genomic_landscape.
+Tests for the hmf.genomic_landscape_fr wrapper over hmf_djerba's hmf.genomic_landscape.
 
 They need djerba and hmf_djerba installed, but no network, OncoKB or R: results are
 built by hand in the shape hmf extract() produces, and the hmf extract() itself is
@@ -26,7 +26,7 @@ from djerba.util.render_mako import mako_renderer
 import hmf_djerba.plugins.hmf.genomic_landscape.constants as glc
 from hmf_djerba.plugins.hmf.genomic_landscape.plugin import main as hmf_main
 
-import djerba_i18n.plugins.genomic_landscape_fr.plugin as fr_plugin
+import djerba_i18n.plugins.hmf.genomic_landscape_fr.plugin as fr_plugin
 from djerba_i18n.strings import get_metric_text
 
 TMB_L = 'Tumour Mutational Burden Low (TMB-L, < 10 coding mutations / Mb)'
@@ -34,7 +34,7 @@ MSS = 'Microsatellite Stable (MSS)'
 HR_PROFICIENCY = 'Homologous Recombination Proficiency'
 NO_ENTRY = "unrecognized CHORD remark 'foo'"
 
-PLUGIN_NAME = 'genomic_landscape_fr'
+PLUGIN_NAME = 'hmf.genomic_landscape_fr'
 PACKAGES = 'djerba:hmf_djerba:djerba_i18n'
 
 RETIRED_KEYS = ('can_report_msi', 'ctDNA', 'can_report_ctdna')
@@ -130,7 +130,7 @@ class TestImport(PluginTestBase):
             "sys.meta_path.insert(0, Block())\n"
             "import os\n"
             "from mako.template import Template\n"
-            "import djerba_i18n.plugins.genomic_landscape_fr.plugin as p\n"
+            "import djerba_i18n.plugins.hmf.genomic_landscape_fr.plugin as p\n"
             "Template(filename=os.path.join(os.path.dirname(p.__file__),"
             " p.main.TEMPLATE_NAME)).module\n"
             "print('OK')\n"
