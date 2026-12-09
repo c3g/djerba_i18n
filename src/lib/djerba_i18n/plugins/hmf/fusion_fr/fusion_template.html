@@ -1,0 +1,33 @@
+<%
+  import hmf_djerba.plugins.hmf.fusion.constants as fusion
+  from hmf_djerba.plugins.hmf.fusion.html import make_table_rows
+  from djerba.util.html import html_builder
+  from djerba_i18n.strings import get_strings
+  t = get_strings()
+%>
+
+${html_builder().section_cells_begin("<h2>" + t['fusion.title'] + "</h2>", "main")}
+
+    <p>
+      <strong>${results.get(fusion.TOTAL_VARIANTS)}</strong> ${t['fusion.genes_subject']}
+      <strong>${results.get(fusion.CLINICALLY_RELEVANT_VARIANTS)}</strong> ${t['fusion.oncogenic']} <strong>${results.get(fusion.NCCN_RELEVANT_VARIANTS)}</strong> ${t['fusion.nccn']}
+    </p>
+
+    % if results.get(fusion.CLINICALLY_RELEVANT_VARIANTS) > 0 or results.get(fusion.NCCN_RELEVANT_VARIANTS) > 0:
+    <table class="variants" width="100%">
+      <thead style="background-color:white">
+        <tr>
+          <th style="text-align:left;">${t['col.fusion']}</th>
+          <th style="text-align:left;">${t['fusion.col_rearrangement']}</th>
+          <th style="text-align:left;">${t['fusion.col_frame']}</th>
+          <th style="text-align:left;">${t['fusion.col_effect']}</th>
+          <th style="text-align:left;">${t['fusion.col_actionability']}</th></tr></thead>
+      <tbody>
+        % for row in make_table_rows(results.get(fusion.BODY)):
+        ${row}
+        % endfor
+      </tbody>
+    </table>
+    % endif
+
+${html_builder().section_cells_end()}
