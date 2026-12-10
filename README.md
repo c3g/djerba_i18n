@@ -67,8 +67,29 @@ class main(_Base):
 ```
 
 `configure`, `extract` and the validation come from the original plugin.
-The exception is `hmf.genomic_landscape_fr`: after `extract()` it also translates
-the biomarker texts, because they are made in Python and not in the template.
+When the French section needs to change the output of `extract()` (biomarker
+texts made in Python, inputs for the French mergers), the wrapper uses the
+`Localized` mixin and puts that change in `localize()`. Wrappers do not define
+their own `extract()`, so the converter below does the same changes.
+
+## French report from an English report JSON
+
+To get the French report without a second `extract()` (no new OncoKB queries),
+convert the JSON of the English report and render it:
+
+```bash
+export DJERBA_LOCALE=fr-CA
+python -m djerba_i18n.convert work/<report_id>_report.json fr.json --appendix <French appendix>
+djerba.py render -j fr.json -o <out_dir> -p --no-archive
+```
+
+Each section is renamed to its `_fr` version and goes through its `localize()`.
+The fixed values of the case overview (`Whole genome sequencing (WGS)`,
+`Unknown`) are translated; `--appendix` sets `template_dir` of `supplement.body`.
+If a JSON key is missing, a section or merger has no French version, or the rows
+of a table are not the same as in English, the command stops with `ERROR:` and
+exit code 1, and writes nothing. A value with no translation stays in English
+and is reported with `WARNING:`.
 
 ## hmf.genomic_landscape_fr input
 
