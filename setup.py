@@ -2,7 +2,7 @@ from setuptools import setup, find_packages
 
 setup(
     name="djerba-i18n",
-    version="1.0.0",
+    version="1.1.0",
     python_requires=">=3.13",
     license="GPL-3.0",
     package_dir={"": "src/lib"},
