@@ -162,10 +162,10 @@ class TestParams(PluginTestBase):
         self.assertEqual(fr.ini_defaults, hmf.ini_defaults)
         self.assertIn(glc.CHORD_PATH, fr.ini_defaults)
 
-    def test_overrides_only_template_dir_and_extract(self):
+    def test_overrides_only_template_dir_and_localize(self):
         # no own HRD path handling or other methods on top of hmf
         own = {k for k, v in fr_plugin.main.__dict__.items() if callable(v)}
-        self.assertEqual(own, {'get_module_dir', 'extract'})
+        self.assertEqual(own, {'get_module_dir', 'localize'})
 
 
 class TestTranslation(unittest.TestCase):

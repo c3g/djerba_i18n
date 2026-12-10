@@ -172,4 +172,6 @@ METRIC_TEXT: dict[str, str] = {
     'eligible':   'éligible',
     'ineligible': 'non éligible',
     'eligibility unknown': 'éligibilité inconnue',
+    # case overview values written in the INI
+    'Whole genome sequencing (WGS)': 'Séquençage du génome entier (SGE)',
 }

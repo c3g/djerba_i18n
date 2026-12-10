@@ -19,17 +19,17 @@ except ModuleNotFoundError as err:
         ) from err
     raise
 
+from djerba_i18n.localized import Localized, translate
 from djerba_i18n.strings import get_metric_text
 
 
-class main(_Base):
+class main(Localized, _Base):
 
     def get_module_dir(self) -> str:
         return os.path.dirname(os.path.abspath(__file__))
 
-    def extract(self, config):
-        data = super().extract(config)
+    @staticmethod
+    def localize(data, missing=None):
         ctdna = data['results'][constants.CTDNA]
-        value = ctdna[constants.CTDNA_ELIGIBILITY]
-        ctdna[constants.CTDNA_ELIGIBILITY] = get_metric_text().get(value, value)
+        ctdna[constants.CTDNA_ELIGIBILITY] = translate(ctdna[constants.CTDNA_ELIGIBILITY], get_metric_text(), missing)
         return data
